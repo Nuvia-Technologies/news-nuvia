@@ -1,9 +1,12 @@
+
 {
   "name": "nuvia-newsroom",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.22.0" },
+  "engines": {
+    "node": ">=22.22.0"
+  },
   "scripts": {
     "dev": "npm run cms:copy && astro dev",
     "cms:copy": "node scripts/copy-decap.mjs",
