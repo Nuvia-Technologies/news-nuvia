@@ -1,6 +1,6 @@
 export const SITE = {
   // নিউজরুমের আসল ঠিকানা (ডিপ্লয়ের পর যা আসে সেটা বসান)
-  url: 'https://nuvia-news.pages.dev',
+  url: 'https://news-nuvia.pages.dev',
   name: {
     en: 'Nuvia Newsroom',
     bn: 'Nuvia নিউজরুম',
