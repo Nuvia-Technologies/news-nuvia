@@ -16,7 +16,7 @@ interface Props {
 }
 const { lang, posts, current, total } = Astro.props;
 const t = useTranslations(lang);
-const alternates = Object.fromEntries(langCodes.map((code) => [code, localePath(code, 'blog')]));
+const alternates = Object.fromEntries(langCodes.map((code) => [code, localePath(code, 'news')]));
 const suffix =
   current > 1
     ? ` (${t('pagination.page', { current: formatNumber(current, lang), total: formatNumber(total, lang) })})`
