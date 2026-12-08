@@ -2,8 +2,8 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 
 export default defineConfig({
-  // ডিপ্লয়ের পর আসল ঠিকানা বসাবেন
-  site: 'https://ariyan-blog.pages.dev',
+  // ডিপ্লয়ের পর আসল ঠিকানা বসাবেন (src/config.ts-এর url-এর সঙ্গে একই)
+  site: 'https://news-nuvia.pages.dev',
   trailingSlash: 'always',
   integrations: [mdx()],
   i18n: {
