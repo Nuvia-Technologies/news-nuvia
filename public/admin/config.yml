@@ -32,9 +32,10 @@ collections:
       - { label: "Description", name: description, widget: text, pattern: ['^[\s\S]{1,220}$', "Maximum 220 characters"] }
       - { label: "Publish date", name: pubDate, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
       - { label: "Updated date", name: updatedDate, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: false }
-      - { label: "Topics", name: tags, widget: select, multiple: true, required: false, default: [], options: ["technology", "cybersecurity", "travel", "life", "tutorial", "artificial-intelligence"] }
+      - { label: "Category", name: tags, widget: select, multiple: true, required: false, default: [], options: ["product", "safety", "community", "company"] }
       - { label: "Cover image", name: cover, widget: image, required: false }
       - { label: "Cover image description", name: coverAlt, widget: string, required: false }
+      - { label: "Featured on homepage", name: featured, widget: boolean, default: false }
       - { label: "Draft (hidden from the live site)", name: draft, widget: boolean, default: false }
       - { label: "Body", name: body, widget: markdown }
 
