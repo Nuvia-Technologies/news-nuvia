@@ -11,7 +11,12 @@ export const GET: APIRoute = async ({ site }) => {
   const urls: { path: string; lastmod?: Date }[] = [];
 
   for (const lang of langCodes) {
-    urls.push({ path: `/${lang}/` }, { path: `/${lang}/blog/` }, { path: `/${lang}/tags/` });
+        urls.push(
+      { path: `/${lang}/` },
+      { path: `/${lang}/news/` },
+      { path: `/${lang}/tags/` },
+      { path: `/${lang}/press/` },
+    );
     for (const { tag } of await getTags(lang)) urls.push({ path: `/${lang}/tags/${tag}/` });
   }
 
