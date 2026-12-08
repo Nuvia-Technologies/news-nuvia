@@ -2,6 +2,7 @@
 import { SITE } from '../../config';
 import { langCodes, defaultLang, type Lang } from '../../i18n/languages';
 import { switchLangPath } from '../../i18n';
+import { ABOUT_URL } from '../../data/footer';
 
 interface Props {
   title: string;
@@ -50,7 +51,7 @@ const xDefault = altLinks.find((a) => a.code === defaultLang);
 const author = {
   '@type': 'Person',
   name: SITE.author[lang],
-  url: new URL(`/${lang}/about/`, site).href,
+    url: ABOUT_URL,
 };
 const jsonLd =
   type === 'article'
