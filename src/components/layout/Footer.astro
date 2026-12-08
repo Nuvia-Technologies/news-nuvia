@@ -1,5 +1,10 @@
 ---
-import { ABOUT_URL, LEGAL_LINKS, NUVIA_SITE } from '../../data/footer';
+import {
+  ABOUT_URL,
+  LEGAL_LINKS,
+  NUVIA_SITE,
+  helpContactUrl,
+} from '../../data/footer';
 import { localePath, useTranslations } from '../../i18n';
 import type { Lang } from '../../i18n/languages';
 
@@ -12,9 +17,11 @@ const year = new Date().getFullYear();
 
 const explore = [
   { label: t('nav.home'), href: localePath(lang), external: false },
-  { label: t('nav.blog'), href: localePath(lang, 'blog'), external: false },
+  { label: t('nav.blog'), href: localePath(lang, 'news'), external: false },
   { label: t('nav.tags'), href: localePath(lang, 'tags'), external: false },
+  { label: t('nav.press'), href: localePath(lang, 'press'), external: false },
   { label: t('nav.about'), href: ABOUT_URL, external: true },
+  { label: t('a11y.rss'), href: `/${lang}/rss.xml`, external: false },
 ];
 
 // কালো আইকন (X, Threads, TikTok) ডার্ক মোডে যেন হারিয়ে না যায়
@@ -30,8 +37,9 @@ const iconFill = (hex: string) => (hex === '000000' ? 'currentColor' : `#${hex}`
           <span class="brand-text">NUVIA</span>
         </div>
         <p class="contact">
-          Contact:{' '}
-          <a href={`mailto:${NUVIA_SITE.contactEmail}`}>{NUVIA_SITE.contactEmail}</a>
+          <a href={helpContactUrl(lang)} target="_blank" rel="noopener noreferrer">
+            Contact us
+          </a>
         </p>
       </div>
 
@@ -127,7 +135,6 @@ const iconFill = (hex: string) => (hex === '000000' ? 'currentColor' : `#${hex}`
   .contact {
     margin: var(--space-4) 0 0;
     font-size: var(--text-sm);
-    color: var(--text-muted);
   }
   .contact a {
     color: var(--accent);
