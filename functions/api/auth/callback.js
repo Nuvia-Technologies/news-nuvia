@@ -76,7 +76,7 @@ export async function onRequestGet({ request, env }) {
         headers: {
           Authorization: `Bearer ${token}`,
           Accept: 'application/vnd.github+json',
-          'User-Agent': 'iamskalamin-blog-cms',
+          'User-Agent': 'nuvia-newsroom-cms',
         },
       });
       const user = await res.json();
