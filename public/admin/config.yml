@@ -1,13 +1,13 @@
 backend:
   name: github
-  repo: skalaminofficial/iamskalamin-blog
+  repo: skalaminofficial/news-nuvia
   branch: main
-  base_url: https://theskalaminblog.pages.dev
-      auth_endpoint: api/login
-    
-site_url: https://theskalaminblog.pages.dev
-display_url: https://theskalaminblog.pages.dev
-logo_url: /favicon.svg
+  base_url: https://news-nuvia.pages.dev
+  auth_endpoint: api/login
+
+site_url: https://news-nuvia.pages.dev
+display_url: https://news-nuvia.pages.dev
+logo_url: /favicon.png
 locale: en
 
 media_folder: public/images
@@ -15,7 +15,7 @@ public_folder: /images
 
 collections:
   - name: blog_en
-    label: "Blog (English)"
+    label: "News (English)"
     label_singular: "Post"
     folder: src/content/blog/en
     create: true
@@ -32,14 +32,14 @@ collections:
       - { label: "Description", name: description, widget: text, pattern: ['^[\s\S]{1,220}$', "Maximum 220 characters"] }
       - { label: "Publish date", name: pubDate, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
       - { label: "Updated date", name: updatedDate, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: false }
-      - { label: "Topics", name: tags, widget: select, multiple: true, required: false, default: [], options: ["technology", "cybersecurity", "travel", "life", "tutorial", artificial-intelligence"] }
+      - { label: "Topics", name: tags, widget: select, multiple: true, required: false, default: [], options: ["technology", "cybersecurity", "travel", "life", "tutorial", "artificial-intelligence"] }
       - { label: "Cover image", name: cover, widget: image, required: false }
       - { label: "Cover image description", name: coverAlt, widget: string, required: false }
       - { label: "Draft (hidden from the live site)", name: draft, widget: boolean, default: false }
       - { label: "Body", name: body, widget: markdown }
 
   - name: blog_bn
-    label: "Blog (বাংলা)"
+    label: "News (বাংলা)"
     label_singular: "Post"
     folder: src/content/blog/bn
     create: true
@@ -61,5 +61,3 @@ collections:
       - { label: "Cover image description", name: coverAlt, widget: string, required: false }
       - { label: "Draft (hidden from the live site)", name: draft, widget: boolean, default: false }
       - { label: "Body", name: body, widget: markdown }
-
-
