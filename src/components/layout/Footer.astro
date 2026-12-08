@@ -1,6 +1,5 @@
 ---
-import Icon from '../ui/Icon.astro';
-import { SITE } from '../../config';
+import { ABOUT_URL, LEGAL_LINKS, NUVIA_SITE } from '../../data/footer';
 import { localePath, useTranslations } from '../../i18n';
 import type { Lang } from '../../i18n/languages';
 
@@ -11,79 +10,88 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
 
-const socialMeta: Record<string, { label: string; icon: string }> = {
-  github: { label: 'GitHub', icon: 'github' },
-  facebook: { label: 'Facebook', icon: 'facebook' },
-  x: { label: 'X', icon: 'x' },
-  linkedin: { label: 'LinkedIn', icon: 'linkedin' },
-  youtube: { label: 'YouTube', icon: 'youtube' },
-  instagram: { label: 'Instagram', icon: 'instagram' },
-};
-
-// শুধু যেগুলোতে লিংক দেওয়া আছে সেগুলো দেখাবে
-const socials = Object.entries(SITE.socials)
-  .filter(([, url]) => Boolean(url))
-  .map(([key, url]) => ({ ...socialMeta[key], url: url as string }));
-if (SITE.email) {
-  socials.push({ label: 'Email', icon: 'mail', url: `mailto:${SITE.email}` });
-}
-
 const explore = [
-  { key: 'nav.home', href: localePath(lang) },
-  { key: 'nav.blog', href: localePath(lang, 'blog') },
-  { key: 'nav.tags', href: localePath(lang, 'tags') },
-  { key: 'nav.about', href: localePath(lang, 'about') },
+  { label: t('nav.home'), href: localePath(lang), external: false },
+  { label: t('nav.blog'), href: localePath(lang, 'blog'), external: false },
+  { label: t('nav.tags'), href: localePath(lang, 'tags'), external: false },
+  { label: t('nav.about'), href: ABOUT_URL, external: true },
 ];
-const legal = [
-  { key: 'footer.privacy', href: localePath(lang, 'privacy') },
-  { key: 'footer.cookies', href: localePath(lang, 'cookies') },
-  { key: 'footer.terms', href: localePath(lang, 'terms') },
-];
+
+// কালো আইকন (X, Threads, TikTok) ডার্ক মোডে যেন হারিয়ে না যায়
+const iconFill = (hex: string) => (hex === '000000' ? 'currentColor' : `#${hex}`);
 ---
 
 <footer class="site-footer no-print">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <p class="footer-name gradient-text">{SITE.name[lang]}</p>
-        <p class="footer-tagline">{t('site.tagline')}</p>
-        {socials.length > 0 && (
-          <div class="socials" aria-label={t('footer.follow')}>
-            {socials.map((s) => (
-              <a
-                class="social"
-                href={s.url}
-                target="_blank"
-                rel="noopener noreferrer me"
-                aria-label={s.label}
-                title={s.label}
-              >
-                <Icon name={s.icon} size={18} />
-              </a>
-            ))}
-          </div>
-        )}
+        <div class="brand-row">
+          <img src="/favicon.png" alt="" width="32" height="32" />
+          <span class="brand-text">NUVIA</span>
+        </div>
+        <p class="contact">
+          Contact:{' '}
+          <a href={`mailto:${NUVIA_SITE.contactEmail}`}>{NUVIA_SITE.contactEmail}</a>
+        </p>
       </div>
 
       <nav aria-label="Footer">
+        <h3 class="footer-title">Explore</h3>
         <ul class="footer-list">
           {explore.map((l) => (
-            <li><a href={l.href}>{t(l.key)}</a></li>
+            <li>
+              <a
+                href={l.href}
+                {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                {l.label}
+              </a>
+            </li>
           ))}
         </ul>
       </nav>
 
       <nav aria-label="Legal">
+        <h3 class="footer-title">Legal &amp; Policies</h3>
         <ul class="footer-list">
-          {legal.map((l) => (
-            <li><a href={l.href}>{t(l.key)}</a></li>
+          {LEGAL_LINKS.map((l) => (
+            <li>
+              <a
+                href={`${NUVIA_SITE.appUrl}${l.path}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {l.label}
+              </a>
+            </li>
           ))}
         </ul>
       </nav>
     </div>
 
+    <div class="follow">
+      <span class="footer-title">Follow NUVIA</span>
+      <ul class="socials">
+        {NUVIA_SITE.social.map(({ label, href, icon }) => (
+          <li>
+            <a
+              class="social"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`NUVIA on ${label}`}
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill={iconFill(icon.hex)}>
+                <path d={icon.path} />
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
     <div class="footer-bottom">
-      <p>© {year} {SITE.name[lang]}. {t('footer.rights')}</p>
+      <p>© {year} NUVIA. All rights reserved.</p>
     </div>
   </div>
 </footer>
@@ -100,38 +108,35 @@ const legal = [
     grid-template-columns: 2fr 1fr 1fr;
     gap: var(--space-8);
   }
-  .footer-name {
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .brand-row img {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+  }
+  .brand-text {
     font-size: var(--text-lg);
     font-weight: 800;
-    margin: 0 0 var(--space-2);
-    display: inline-block;
-  }
-  .footer-tagline {
-    color: var(--text-muted);
-    margin: 0 0 var(--space-4);
-    font-size: var(--text-sm);
-  }
-  .socials {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-  }
-  .social {
-    display: inline-grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--surface);
+    letter-spacing: -0.01em;
     color: var(--text);
-    transition: transform var(--dur) var(--ease), color var(--dur) var(--ease),
-      border-color var(--dur) var(--ease);
   }
-  .social:hover {
+  .contact {
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  .contact a {
     color: var(--accent);
-    border-color: var(--accent);
-    transform: translateY(-3px);
+  }
+  .footer-title {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text);
   }
   .footer-list {
     list-style: none;
@@ -147,14 +152,45 @@ const legal = [
   .footer-list a:hover {
     color: var(--accent);
   }
-  .footer-bottom {
+  .follow {
+    margin-top: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .follow .footer-title {
+    margin: 0;
+  }
+  .socials {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-3);
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .social {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  .social:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+  .footer-bottom {
     margin-top: var(--space-8);
     padding-top: var(--space-5);
     border-top: 1px solid var(--border);
+    text-align: center;
     color: var(--text-muted);
     font-size: var(--text-xs);
   }
