@@ -18,9 +18,10 @@ const path = Astro.url.pathname;
 
 const links = [
   { key: 'nav.home', href: localePath(lang), exact: true },
-  { key: 'nav.blog', href: localePath(lang, 'blog'), exact: false },
+  { key: 'nav.blog', href: localePath(lang, 'news'), exact: false },
   { key: 'nav.tags', href: localePath(lang, 'tags'), exact: false },
- { key: 'nav.about', href: ABOUT_URL, exact: false, external: true },
+  { key: 'nav.press', href: localePath(lang, 'press'), exact: false },
+  { key: 'nav.about', href: ABOUT_URL, exact: false, external: true },
 ];
 const isActive = (l: (typeof links)[number]) => (l.exact ? path === l.href : path.startsWith(l.href));
 const mark: Record<string, string> = { en: 'N', bn: 'ন' }
