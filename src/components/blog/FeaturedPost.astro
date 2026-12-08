@@ -1,0 +1,104 @@
+---
+import Tag from './Tag.astro';
+import { formatDate, formatNumber } from '../../utils/formatDate';
+import { readingTime } from '../../utils/readingTime';
+import { postPath, type Post } from '../../utils/posts';
+import { useTranslations } from '../../i18n';
+import type { Lang } from '../../i18n/languages';
+
+interface Props {
+  post: Post;
+  lang: Lang;
+}
+const { post, lang } = Astro.props;
+const t = useTranslations(lang);
+const { title, description, pubDate, tags, cover, coverAlt } = post.data;
+const minutes = formatNumber(readingTime(post.body), lang);
+---
+
+<article class:list={['card', 'featured', cover && 'has-media']}>
+  {
+    cover && (
+      <div class="media">
+        <img src={cover} alt={coverAlt ?? ''} decoding="async" />
+      </div>
+    )
+  }
+  <div class="body">
+    {
+      tags.length > 0 && (
+        <div class="tags">
+          {tags.slice(0, 3).map((tag) => <Tag tag={tag} lang={lang} />)}
+        </div>
+      )
+    }
+    <h2 class="title"><a class="stretched" href={postPath(post)}>{title}</a></h2>
+    <p class="desc">{description}</p>
+    <p class="meta">
+      <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{t('blog.minRead', { n: minutes })}</span>
+    </p>
+  </div>
+</article>
+
+<style>
+  .featured {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+  }
+  .featured.has-media {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 16 / 9;
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-6);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .title {
+    margin: 0;
+    font-size: var(--text-2xl);
+    line-height: 1.2;
+  }
+  .title a {
+    color: var(--text);
+  }
+  .stretched::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .desc {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--text-lg);
+  }
+  .meta {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+  @media (max-width: 760px) {
+    .featured.has-media {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
