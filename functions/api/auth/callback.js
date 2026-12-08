@@ -53,7 +53,7 @@ export async function onRequestGet({ request, env }) {
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',
-        'User-Agent': 'iamskalamin-blog-cms',
+        'User-Agent': 'nuvia-newsroom-cms'
       },
       body: JSON.stringify({
         client_id: env.GITHUB_CLIENT_ID,
