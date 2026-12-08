@@ -17,4 +17,4 @@ const blog = defineCollection({
 });
 
 
-export const collections = { blog, pages };
+export const collections = { blog };
