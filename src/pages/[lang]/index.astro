@@ -6,6 +6,7 @@ import { langCodes, type Lang } from '../../i18n/languages';
 import { localePath, useTranslations } from '../../i18n';
 import { formatNumber } from '../../utils/formatDate';
 import { getPosts, getTags, tagLabel } from '../../utils/posts';
+import { ABOUT_URL } from '../../data/footer';
 
 export function getStaticPaths() {
   return langCodes.map((lang) => ({ params: { lang } }));
@@ -30,7 +31,7 @@ const heroPhoto = SITE.profile.hero;
         <p class="intro">{t('hero.intro')}</p>
         <div class="cta">
           <a class="btn btn--primary" href={localePath(lang, 'blog')}>{t('hero.cta')}</a>
-          <a class="btn btn--ghost" href={localePath(lang, 'about')}>{t('hero.about')}</a>
+          <a class="btn btn--ghost" href={ABOUT_URL} target="_blank" rel="noopener noreferrer">{t('hero.about')}</a>
         </div>
       </div>
 
