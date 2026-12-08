@@ -7,7 +7,7 @@ export const PAGE_SIZE = 9;
 // ফাইলের পথ থেকে ভাষা ও স্লাগ: blog/bn/my-post.md → bn, my-post
 export const postLang = (post: Post) => post.id.split('/')[0] as Lang;
 export const postSlug = (post: Post) => post.id.split('/').slice(1).join('/');
-export const postPath = (post: Post) => `/${postLang(post)}/blog/${postSlug(post)}/`;
+export const postPath = (post: Post) => `/${postLang(post)}/news/${postSlug(post)}/`;
 
 // ড্রাফট শুধু লোকাল ডেভেলপমেন্টে দেখায়, লাইভ সাইটে নয়
 const isPublished = ({ data }: Post) => import.meta.env.DEV || !data.draft;
