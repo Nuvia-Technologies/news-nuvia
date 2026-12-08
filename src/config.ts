@@ -1,35 +1,16 @@
 export const SITE = {
-  url: 'https://iamskalaminblog.pages.dev', // পরে আসল ঠিকানা বসাবেন
+  // নিউজরুমের আসল ঠিকানা (ডিপ্লয়ের পর যা আসে সেটা বসান)
+  url: 'https://nuvia-news.pages.dev',
   name: {
-    en: 'Sheikh Al-Amin Ariyan',
-    bn: 'শেখ আল আমিন আরিয়ান',
+    en: 'Nuvia Newsroom',
+    bn: 'Nuvia নিউজরুম',
   },
   description: {
-    en: 'Technology, travel and life, written by Sheikh Al-Amin Ariyan.',
-    bn: 'প্রযুক্তি, ভ্রমণ ও জীবনযাপন নিয়ে শেখ আল আমিন আরিয়ানের লেখা।',
+    en: 'Official news, product updates and announcements from Nuvia.',
+    bn: 'Nuvia-র অফিসিয়াল সংবাদ, প্রোডাক্ট আপডেট ও ঘোষণা।',
   },
   author: {
-    en: 'Sheikh Al-Amin Ariyan',
-    bn: 'শেখ আল আমিন আরিয়ান',
-  },
-  email: '', // ফাঁকা থাকলে ফুটারে দেখাবে না
-
-    profile: {
-    image: '/images/profile.jpg',
-    hero: '/images/profile-hero.jpg',
-    alt: {
-      en: 'Portrait of Sheikh Al-Amin Ariyan',
-      bn: 'শেখ আল আমিন আরিয়ানের ছবি',
-    },
-  },
-  
-  // সোশ্যাল লিংক: শুধু url বসান, ফাঁকা থাকলে ফুটারে আসবে না
-  socials: {
-    github: '',
-    facebook: '',
-    x: '',
-    linkedin: '',
-    youtube: '',
-    instagram: '',
+    en: 'Nuvia Team',
+    bn: 'Nuvia টিম',
   },
 } as const;
