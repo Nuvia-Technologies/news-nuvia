@@ -1,12 +1,12 @@
 {
-  "name": "Sheikh Al-Amin Ariyan",
-  "short_name": "Ariyan",
-  "description": "Technology, travel and life.",
+  "name": "Nuvia Newsroom",
+  "short_name": "Nuvia News",
+  "description": "Official news, product updates and announcements from Nuvia.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#070b14",
   "theme_color": "#2563eb",
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "/favicon.png", "sizes": "any", "type": "image/png", "purpose": "any" }
   ]
 }
