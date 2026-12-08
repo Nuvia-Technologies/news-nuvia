@@ -1,6 +1,6 @@
-# Sheikh Al-Amin Ariyan: Personal Blog
+# Nuvia Newsroom
 
-A fast, modern, multilingual personal blog about technology, travel and life. Built with [Astro](https://astro.build), content stored in Git, deployed on Cloudflare Pages.
+The official newsroom of Nuvia: announcements, product updates and company news, in English and Bengali. Built with [Astro](https://astro.build), content stored in Git, deployed on Cloudflare Pages.
 
 ## Features
 
