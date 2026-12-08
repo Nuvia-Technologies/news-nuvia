@@ -1,5 +1,4 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
 import { SITE } from '../config';
 import { langCodes } from '../i18n/languages';
 import { getAllPosts, getTags, postPath } from '../utils/posts';
@@ -20,10 +19,6 @@ export const GET: APIRoute = async ({ site }) => {
     urls.push({ path: postPath(post), lastmod: post.data.updatedDate ?? post.data.pubDate });
   }
 
-  for (const page of await getCollection('pages')) {
-    const [lang, ...rest] = page.id.split('/');
-    urls.push({ path: `/${lang}/${rest.join('/')}/`, lastmod: page.data.updatedDate });
-  }
 
   const body = urls
     .map(({ path, lastmod }) => {
