@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import { HELP_CENTER_URL, NUVIA_SITE, helpContactUrl } from '../../data/footer';
+import { langCodes, type Lang } from '../../i18n/languages';
+
+export function getStaticPaths() {
+  return langCodes.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+
+const copy = {
+  en: {
+    title: 'Press & Media',
+    lead: 'Resources for journalists and partners writing about Nuvia.',
+    aboutTitle: 'About Nuvia',
+    about:
+      'Nuvia is a social platform where people share posts, reels and stories, build their Circle of mutual connections, and discover people and topics through search.',
+    assetsTitle: 'Brand assets',
+    assets: 'Please use the official Nuvia logo and do not alter, recolor or distort it.',
+    download: 'Download logo (PNG)',
+    contactTitle: 'Media inquiries',
+    contact: 'For press and media questions, contact our team through the Help Center.',
+    contactCta: 'Contact us',
+    linksTitle: 'Useful links',
+    app: 'Nuvia app',
+    help: 'Help Center',
+  },
+  bn: {
+    title: 'প্রেস ও মিডিয়া',
+    lead: 'Nuvia নিয়ে লেখা সাংবাদিক ও অংশীদারদের জন্য তথ্য ও উপকরণ।',
+    aboutTitle: 'Nuvia সম্পর্কে',
+    about:
+      'Nuvia একটি সোশ্যাল প্ল্যাটফর্ম, যেখানে মানুষ পোস্ট, রিল ও স্টোরি শেয়ার করে, পারস্পরিক সংযোগের Circle গড়ে তোলে এবং সার্চের মাধ্যমে মানুষ ও বিষয় খুঁজে পায়।',
+    assetsTitle: 'ব্র্যান্ড উপকরণ',
+    assets: 'অনুগ্রহ করে অফিসিয়াল Nuvia লোগো ব্যবহার করুন এবং এর রং, আকৃতি বা অনুপাত বদলাবেন না।',
+    download: 'লোগো ডাউনলোড (PNG)',
+    contactTitle: 'মিডিয়া যোগাযোগ',
+    contact: 'প্রেস ও মিডিয়া বিষয়ে Help Center-এর মাধ্যমে আমাদের দলের সঙ্গে যোগাযোগ করুন।',
+    contactCta: 'যোগাযোগ করুন',
+    linksTitle: 'দরকারি লিংক',
+    app: 'Nuvia অ্যাপ',
+    help: 'Help Center',
+  },
+}[lang];
+---
+
+<BaseLayout title={copy.title} description={copy.lead}>
+  <PageHeader title={copy.title} description={copy.lead} />
+
+  <section class="section">
+    <div class="container container--narrow press">
+      <h2>{copy.aboutTitle}</h2>
+      <p>{copy.about}</p>
+
+      <h2>{copy.assetsTitle}</h2>
+      <p>{copy.assets}</p>
+      <p>
+        <a class="btn btn--ghost" href="/favicon.png" download>{copy.download}</a>
+      </p>
+
+      <h2>{copy.contactTitle}</h2>
+      <p>{copy.contact}</p>
+      <p>
+        <a class="btn btn--primary" href={helpContactUrl(lang)} target="_blank" rel="noopener noreferrer">
+          {copy.contactCta}
+        </a>
+      </p>
+
+      <h2>{copy.linksTitle}</h2>
+      <ul>
+        <li><a href={NUVIA_SITE.appUrl} target="_blank" rel="noopener noreferrer">{copy.app}</a></li>
+        <li>
+          <a href={`${HELP_CENTER_URL}/${lang}/`} target="_blank" rel="noopener noreferrer">{copy.help}</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .press h2 {
+    margin-top: var(--space-8);
+  }
+  .press h2:first-child {
+    margin-top: 0;
+  }
+  .press p {
+    color: var(--text-muted);
+  }
+</style>
