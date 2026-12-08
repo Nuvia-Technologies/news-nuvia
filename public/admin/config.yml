@@ -1,12 +1,12 @@
 backend:
   name: github
-  repo: skalaminofficial/news-nuvia
+  repo: skalaminofficial/iamskalamin-blog
   branch: main
-  base_url: https://news-nuvia.pages.dev
+  base_url: https://nuvia-news.pages.dev
   auth_endpoint: api/login
 
-site_url: https://news-nuvia.pages.dev
-display_url: https://news-nuvia.pages.dev
+site_url: https://nuvia-news.pages.dev
+display_url: https://nuvia-news.pages.dev
 logo_url: /favicon.png
 locale: en
 
