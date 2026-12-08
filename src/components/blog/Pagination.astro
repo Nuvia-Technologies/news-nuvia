@@ -10,7 +10,7 @@ interface Props {
 }
 const { lang, current, total } = Astro.props;
 const t = useTranslations(lang);
-const href = (n: number) => (n === 1 ? localePath(lang, 'blog') : localePath(lang, `blog/page/${n}`));
+const href = (n: number) => (n === 1 ? localePath(lang, 'news') : localePath(lang, \news/page/${n}`)`
 ---
 
 {
