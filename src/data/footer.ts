@@ -10,9 +10,11 @@ import {
 
 export const ABOUT_URL = 'https://nuvia-about.pages.dev/about';
 
+export const HELP_CENTER_URL = 'https://help-nuvia.pages.dev';
+export const helpContactUrl = (lang: string) => `${HELP_CENTER_URL}/${lang}/contact/`;
+
 export const NUVIA_SITE = {
   appUrl: 'https://nuviaweb.pages.dev',
-  contactEmail: 'skalamin7680@gmail.com',
   social: [
     { label: 'Facebook', href: 'https://www.facebook.com/Nuviaofficial01', icon: siFacebook },
     { label: 'Instagram', href: 'https://www.instagram.com/nuviaofficial01', icon: siInstagram },
