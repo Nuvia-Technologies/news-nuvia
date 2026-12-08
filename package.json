@@ -1,5 +1,5 @@
 {
-  "name": "iamskalamin-blog",
+  "name": "nuvia-newsroom",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -16,6 +16,7 @@
   "dependencies": {
     "@astrojs/mdx": "^8.1.0",
     "astro": "^7.4.0"
+    "simple-icons": "^16.33.0"
   },
   "devDependencies": {
     "decap-cms": "^3.3.3",
