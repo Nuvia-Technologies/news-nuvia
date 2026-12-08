@@ -13,10 +13,8 @@ const blog = defineCollection({
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
     draft: z.boolean().default(false),
-        draft: z.boolean().default(false),
     featured: z.boolean().default(false),
   }),
 });
-
 
 export const collections = { blog };
